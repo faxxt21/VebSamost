@@ -14,16 +14,6 @@
 
 Python 3.11, Flask, requests, SQLite (`sqlite3`), Jinja2, Bootstrap 5.
 
-## Структура проєкту
-
-music catalog/
-├── app.py
-├── api_client.py  
-├── database.py
-├── music.db
-├── templates/
-└── static/style.css
-
 ## Запуск
 
 bash
