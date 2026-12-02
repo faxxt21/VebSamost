@@ -14,17 +14,6 @@
 
 Python 3.11, Flask, requests, SQLite (`sqlite3`), Jinja2, Bootstrap 5.
 
-## Запуск
-
-bash
-python3 -m venv venv
-source venv/bin/activate
-pip install flask requests
-python3 app.py
-
-Застосунок буде доступний за адресою http://127.0.0.1:5000.
-Базу даних створено автоматично під час першого запуску.
-
 ## База даних
 
 **saved_tracks**
