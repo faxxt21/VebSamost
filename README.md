@@ -11,7 +11,6 @@
 - REST API для роботи з колекцією (`/api/tracks`).
 
 ## Технології
-
 Python 3.11, Flask, requests, SQLite (`sqlite3`), Jinja2, Bootstrap 5.
 
 ## База даних
