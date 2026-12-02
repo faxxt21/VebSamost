@@ -1,0 +1,89 @@
+{% extends "base.html" %} {% block title %}Редагування треку — TrackCatalog{%
+endblock %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="panel panel-lg">
+      <h1 class="page-title mb-4">Редагування треку</h1>
+      {% if error %}
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+      {% endif %}
+      <form method="post" class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small text-secondary">Назва треку *</label>
+          <input
+            type="text"
+            name="title"
+            class="form-control"
+            value="{{ track['title'] }}"
+            required
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small text-secondary">Виконавець *</label>
+          <input
+            type="text"
+            name="artist"
+            class="form-control"
+            value="{{ track['artist'] }}"
+            required
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small text-secondary">Альбом</label>
+          <input
+            type="text"
+            name="album"
+            class="form-control"
+            value="{{ track['album'] or '' }}"
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small text-secondary">Жанр</label>
+          <input
+            type="text"
+            name="genre"
+            class="form-control"
+            value="{{ track['genre'] or '' }}"
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small text-secondary">Рік випуску</label>
+          <input
+            type="number"
+            name="release_year"
+            class="form-control"
+            value="{{ track['release_year'] or '' }}"
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small text-secondary">Оцінка (0–5)</label>
+          <input
+            type="number"
+            name="rating"
+            step="0.5"
+            min="0"
+            max="5"
+            class="form-control"
+            value="{{ track['rating'] }}"
+          />
+        </div>
+        <div class="col-12">
+          <label class="form-label small text-secondary">Нотатка</label>
+          <input
+            type="text"
+            name="note"
+            class="form-control"
+            value="{{ track['note'] or '' }}"
+          />
+        </div>
+        <div class="col-12 d-flex gap-2 pt-2">
+          <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+          <a href="{{ url_for('saved_page') }}" class="btn btn-outline-light"
+            >Скасувати</a
+          >
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

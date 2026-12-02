@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}TrackCatalog{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap&subset=cyrillic"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    {% set ep = request.endpoint %}
+    <nav class="navbar navbar-expand-lg sticky-top mb-4">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('home') }}"
+          ><span class="brand-disc"></span>TrackCatalog</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-label="Меню"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item">
+              <a
+                class="nav-link {{ 'active' if ep in ['home','search','track_detail'] }}"
+                href="{{ url_for('home') }}"
+                >Пошук</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link {{ 'active' if ep in ['saved_page','edit_track'] }}"
+                href="{{ url_for('saved_page') }}"
+                >Збережені треки</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link {{ 'active' if ep == 'history_page' }}"
+                href="{{ url_for('history_page') }}"
+                >Історія запитів</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main class="container main-content pb-5">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer py-3 mt-auto">
+      <div class="container d-flex flex-wrap justify-content-between small">
+        <span>TrackCatalog · дані з iTunes Search API</span>
+        <span>REST API: <code>/api/tracks</code></span>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

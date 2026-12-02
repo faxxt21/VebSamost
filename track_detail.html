@@ -1,0 +1,103 @@
+{% extends "base.html" %} {% block title %}{{ track.title if track else "Деталі
+треку" }} — TrackCatalog{% endblock %} {% block content %}
+<div class="mb-3">
+  <a href="javascript:history.back()" class="btn btn-sm btn-outline-light"
+    >Назад</a
+  >
+</div>
+{% if error %}
+<div class="alert alert-danger" role="alert">{{ error }}</div>
+{% elif track %} {% set cover = track.artwork_large or track.artwork %}
+<div class="panel panel-lg detail">
+  {% if cover %}
+  <div class="detail-glow" style="background-image:url('{{ cover }}')"></div>
+  {% endif %}
+  <div class="row g-4 align-items-center">
+    <div class="col-md-5 d-flex justify-content-center">
+      <div class="sleeve sleeve-lg">
+        <span class="disc"></span>
+        {% if cover %}<img
+          src="{{ cover }}"
+          alt="Обкладинка: {{ track.title }}"
+        />{% else %}
+        <div class="noart">Обкладинка відсутня</div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-md-7">
+      <span class="badge badge-genre rounded-pill mb-2">{{ track.genre }}</span>
+      <h1 class="detail-title mb-1">{{ track.title }}</h1>
+      <div class="h5 text-secondary mb-4">{{ track.artist }}</div>
+      <dl class="row small mb-4 facts">
+        <dt class="col-sm-4">Альбом</dt>
+        <dd class="col-sm-8">{{ track.album }}</dd>
+        <dt class="col-sm-4">Рік випуску</dt>
+        <dd class="col-sm-8">{{ track.release_year or "Не вказано" }}</dd>
+        <dt class="col-sm-4">Тривалість</dt>
+        <dd class="col-sm-8">{{ track.duration }}</dd>
+        <dt class="col-sm-4">ID в iTunes</dt>
+        <dd class="col-sm-8">{{ track.external_id or "—" }}</dd>
+      </dl>
+      {% if track.preview_url %}
+      <div class="mb-4">
+        <div class="small text-secondary mb-1">Аудіофрагмент</div>
+        <audio controls class="w-100" src="{{ track.preview_url }}"></audio>
+      </div>
+      {% endif %}
+      <form
+        action="{{ url_for('save_track') }}"
+        method="post"
+        class="row g-2 align-items-end"
+      >
+        <input
+          type="hidden"
+          name="external_id"
+          value="{{ track.external_id }}"
+        />
+        <input type="hidden" name="title" value="{{ track.title }}" />
+        <input type="hidden" name="artist" value="{{ track.artist }}" />
+        <input type="hidden" name="album" value="{{ track.album }}" />
+        <input type="hidden" name="genre" value="{{ track.genre }}" />
+        <input
+          type="hidden"
+          name="release_year"
+          value="{{ track.release_year or '' }}"
+        />
+        <input type="hidden" name="duration" value="{{ track.duration }}" />
+        <input type="hidden" name="artwork" value="{{ track.artwork }}" />
+        <input
+          type="hidden"
+          name="preview_url"
+          value="{{ track.preview_url }}"
+        />
+        <div class="col-sm-3">
+          <label class="form-label small text-secondary">Оцінка (0–5)</label>
+          <input
+            type="number"
+            name="rating"
+            step="0.5"
+            min="0"
+            max="5"
+            value="5.0"
+            class="form-control"
+          />
+        </div>
+        <div class="col-sm-5">
+          <label class="form-label small text-secondary">Нотатка</label>
+          <input
+            type="text"
+            name="note"
+            class="form-control"
+            placeholder="Наприклад: для вечірнього плейлиста"
+          />
+        </div>
+        <div class="col-sm-4 d-grid">
+          <button type="submit" class="btn btn-primary">
+            Зберегти в колекцію
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endif %} {% endblock %}

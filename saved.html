@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Збережені треки — TrackCatalog{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <h1 class="page-title">Збережені треки <span class="text-secondary fw-normal">({{ tracks|length }})</span></h1>
+  <a href="{{ url_for('home') }}" class="btn btn-primary btn-sm">Знайти новий трек</a>
+</div>
+<form action="{{ url_for('saved_page') }}" method="get" class="panel row g-2 mb-4 mx-0 py-3">
+  <div class="col-md-5">
+    <input type="text" name="q" class="form-control" placeholder="Назва, виконавець або альбом" value="{{ q or '' }}" aria-label="Пошук" />
+  </div>
+  <div class="col-md-3">
+    <select name="genre" class="form-select" aria-label="Жанр">
+      <option value="">Усі жанри</option>
+      {% for g in genres %}<option value="{{ g }}" {% if selected_genre == g %}selected{% endif %}>{{ g }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select name="sort" class="form-select" aria-label="Сортування">
+      <option value="newest" {% if sort_by == "newest" %}selected{% endif %}>Спочатку нові</option>
+      <option value="rating" {% if sort_by == "rating" %}selected{% endif %}>За оцінкою</option>
+      <option value="year" {% if sort_by == "year" %}selected{% endif %}>За роком</option>
+      <option value="title" {% if sort_by == "title" %}selected{% endif %}>За назвою (А–Я)</option>
+    </select>
+  </div>
+  <div class="col-md-2 d-flex gap-2">
+    <button type="submit" class="btn btn-outline-light flex-grow-1">Застосувати</button>
+    {% if q or selected_genre or sort_by != "newest" %}<a href="{{ url_for('saved_page') }}" class="btn btn-outline-light" title="Скинути фільтри" aria-label="Скинути фільтри">×</a>{% endif %}
+  </div>
+</form>
+{% if tracks %}
+<div class="row g-3">
+  {% for track in tracks %}
+  <div class="col-md-6">
+    <div class="track-card">
+      <div class="d-flex gap-3">
+        <div class="sleeve">
+          <span class="disc"></span>
+          {% if track["artwork"] %}<img src="{{ track['artwork'] }}" alt="Обкладинка: {{ track['title'] }}" loading="lazy" />{% else %}<div class="noart">Без обкладинки</div>{% endif %}
+        </div>
+        <div class="flex-grow-1 min-w-0">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <h2 class="track-title text-truncate">{{ track["title"] }}</h2>
+            <span class="rating">★ {{ track["rating"] }}</span>
+          </div>
+          <div class="text-secondary small mb-2 text-truncate">{{ track["artist"] }}</div>
+          <div class="meta"><span class="text-truncate">{{ track["album"] }}</span><span>{{ track["release_year"] or "—" }}</span><span>{{ track["duration"] }}</span></div>
+          <span class="badge badge-genre rounded-pill">{{ track["genre"] }}</span>
+          {% if track["note"] %}<div class="note">Нотатка: {{ track["note"] }}</div>{% endif %}
+        </div>
+      </div>
+      <div class="card-actions justify-content-end">
+        <a href="{{ url_for('edit_track', track_id=track['id']) }}" class="btn btn-sm btn-outline-light">Редагувати</a>
+        <a href="{{ url_for('delete_track', track_id=track['id']) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Видалити цей трек зі збережених?');">Видалити</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">За цими критеріями треків немає. Змініть фільтр або <a href="{{ url_for('home') }}">знайдіть нові треки</a>.</div>
+{% endif %}
+{% endblock %}
